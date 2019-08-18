@@ -1,5 +1,3 @@
-## Step 1: Quality Analysis:
-
 The first step in the pipeline is the quality control validation of the raw sequence data files.   
 
 
