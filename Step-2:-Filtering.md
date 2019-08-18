@@ -50,7 +50,7 @@ The scripts for [merge-paired-reads.sh](https://github.com/biocore/sortmerna/blo
 The next step after the removal of rRNA sequences is the quality trimming and adapter clipping.
   
 
-**** **Trim Galore:**
+**Trim Galore:**
 
 [_**Trim Galore**_](https://github.com/FelixKrueger/TrimGalore) is a wrapper around [Cutadapt](https://github.com/marcelm/cutadapt) and [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to consistently apply adapter and quality trimming to fastq files, with extra functionality for RRBS data. For proper functioning, it is important to ensure that these two softwares are available and that the `trim_galore` script is copied to a location available on `PATH`.
 
@@ -73,7 +73,7 @@ tar xvzf trim_galore.tar.gz
 For further instructions on _Trim Galore_, please refer the [User Guide](https://github.com/FelixKrueger/TrimGalore/blob/master/Docs/Trim_Galore_User_Guide.md).  
 
 
-**** **Trimmomatic:**
+**Trimmomatic:**
 
 Another method to do quality trimming and adapter clipping for Illumina sequencing data is to use [_**trimmomatic**_](http://www.usadellab.org/cms/?page=trimmomatic).  
 
