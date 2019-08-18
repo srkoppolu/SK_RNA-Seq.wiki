@@ -1,5 +1,3 @@
-## Step 2: Filtering
-
 The second step in the pipeline is filtering of sequences based on base quality and the removal of ribosomal sequences.
 
 ### Base Filtering:
