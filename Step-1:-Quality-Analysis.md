@@ -23,5 +23,5 @@ Here are examples of a good and bad sequence data:
 
 To run fastqc on every sequencing file from terminal/command line:
 ```
-fastqc -t 8 –o project_folder/data_folder/ *.fq.gz
+fastqc -t 8 –o qc/raw/ *.fq.gz
 ```
