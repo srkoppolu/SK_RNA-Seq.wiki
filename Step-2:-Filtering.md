@@ -55,4 +55,18 @@ sortmerna --version
 
 # view help
 sortmerna -h
+
+# Incase of multiple fastq files for the paired end reads, unzip and merge the files into a single fq file for each individual sample.
+gunzip *.gz
+merge-paired-reads.sh forward-reads.fq reverse-reads.fq merged-reads.fq
+
+# Run sortmerna for each individual sample
+sortmerna --ref $SORTMERNA_DB --reads sample_1_merged.fq --paired_in -a 16 --log --fastx --aligned sample_1_rRNA --other sample_1_sortmerna 
+
+# Unmerge the paired reads
+unmerge-paired-reads.sh sample_1_sortmerna.fq sample_1_sortmerna_1.fq sample_1_sortmerna_2.fq
+
+
 ```
+
+The scripts for [merge-paired-reads.sh](https://github.com/biocore/sortmerna/blob/master/scripts/merge-paired-reads.sh) and [unmerge-paired-reads.sh](https://github.com/biocore/sortmerna/blob/master/scripts/unmerge-paired-reads.sh) can be found in the sortmerna repository in GitHub. 
