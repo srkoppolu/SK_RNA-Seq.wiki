@@ -36,6 +36,8 @@ sortmerna --ref $SORTMERNA_DB --reads sample_1_merged.fq --paired_in -a 16 --log
 # Unmerge the paired reads
 unmerge-paired-reads.sh sample_1_sortmerna.fq sample_1_sortmerna_1.fq sample_1_sortmerna_2.fq
 
+# Look at the log file 
+more sortmerna/sample_1_rRNA.log
 
 ```
 
@@ -83,8 +85,5 @@ Run trimmomatic on each sample individually (use in a bash script for efficiency
 ```
 # Run Trimmomatic
 trimmomatic PE -threads 8 -phred64 sortmerna/sample_1_sortmerna_1.fq sortmerna/sample_1_sortmerna_2.fq sample_1sortmerna_trimmomatic_1.fq sample_1_sortmerna_unpaired_1.fq sample_1_sortmerna_trimmomatic_2.fq sample_1_sortmerna_unpaired_2.fq ILLUMINACLIP:/usr/share/Trimmomatic-0.33/adapters/TruSeq3-PE.fa:3:30:10 SLIDINGWINDOW:5:20 MINLEN:50
-
-# Look at the log file 
-more sortmerna/sample_1_rRNA.log
 
 ```
