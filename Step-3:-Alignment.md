@@ -5,14 +5,26 @@ There is no standard aligner tool that can be applied to all projects. Novel ali
 * the data type (short reads / longer reads)
 * the available computational power, etc.
 
-Most recent aligners use either _**BWT**_ (Burrows-Wheeler transformation) or _**MEM**_ (Maximum Exact Matches) based approaches to perform alignment, while older generation aligners relied on a _**spliced-seed approach**_. Several effective and popular aligners include [_**Bowtie2**_](http://bowtie-bio.sourceforge.net/bowtie2/), [_**BWA-mem**_](http://bio-bwa.sourceforge.net/) and [_**GSnap**_](http://research-pub.gene.com/gmap/). For a more updated  list of the different aligners, check [here](http://wwwdev.ebi.ac.uk/fg/hts_mappers/). These alignment tools generally require two steps:
+Most recent aligners use either _**BWT**_ (Burrows-Wheeler transformation) or _**MEM**_ (Maximum Exact Matches) based approaches to perform alignment, while older generation aligners relied on a _**spliced-seed approach**_. There are a variety of options in selecting the alignment strategy. Picking the most accurate aligner with the optimal parameter set for a project is a huge task, and there is usually no guideline available as to which aligner is most appropriate for a given situation. Therefore, I have presented the implementation protocols for several of the most used genome-based aligners, such as _**[STAR](https://github.com/alexdobin/STAR), [HISAT2](http://ccb.jhu.edu/software/hisat2/index.shtml),**_ and transcriptome-based aligners, such as _**[Bowtie2](http://bowtie-bio.sourceforge.net/bowtie2/), [BWA-MEM](http://bio-bwa.sourceforge.net/)**_ and _**[TopHat](https://ccb.jhu.edu/software/tophat/index.shtml)**_. For a more updated  list of the different aligners, check [here](https://en.wikipedia.org/wiki/List_of_sequence_alignment_software).  
+
+These alignment tools generally require two steps:
 1. The reference genome/transcriptome is converted to an 'indexed reference'
 2. Fast read mapping  
 
 _**Note:** Based on the speed of the aligner and the number of reads to align, consider breaking up reads into multiple files for parallel processing across multiple nodes on a HPC cluster._  
 
+
+***
+
 ### **Reference Genome Alignment:**
 The main consideration for aligners to map reads to a reference genome is their ability to _**split**_ between distant regions of the reference to account for reads that span across two or more exons. The sequencing libraries are constructed from transcribed RNAs, which are usually free of intronics sequences, and thus when aligning back to reference genomes,we need to consider the possibility of a read to be split across different distant regions of the genome. Some aligners can do _de novo_ spliced alignment while others need intron/exon boundary annotations from the reference genome through a GFF3 or GTF file. 
+
+Most popular aligners for genome based alignment are _**[STAR](https://github.com/alexdobin/STAR), [HISAT2](http://ccb.jhu.edu/software/hisat2/index.shtml).**_
+
+**STAR (Spliced Transcripts Alignment to a Reference):**  
+
+
+***
 
 ### **Reference Transcriptome Alignment:**
 When mapping to a reference transriptome, the intron/exon boundaries are irrelevant. The only consideration is for gapped alignments depending on the type of transcriptome assembled. This is usually achieved through two basic strategies:
@@ -20,3 +32,7 @@ When mapping to a reference transriptome, the intron/exon boundaries are irrelev
 2. try to reconstruct each variant separately. 
 
 The first case needs intron/eon boundary information to account for splicing, while the second does not need that. However, it is much more difficult to assemble all variants accurately, and so might be practical to assemble a single, longest gene model. 
+
+***
+
+The outputs of these aligners are usually [SAM](http://samtools.sourceforge.net/SAM1.pdf) or BAM (compressed, binary equivalents of SAM) files which contain the summarized information of the short read alignments necessary for the downstream analyses such as annotation, transcript abundance comparisons and polymorphism detection. [SAMtools](http://samtools.sourceforge.net/) and its companion package [Picard](http://picard.sourceforge.net/) provide a convenient platform for manipulating SAM and BAM files, which contain one row for each alignment with the information regarding the alignment is represented in various columns, such as _read name, position of alignment, quality score, etc._
