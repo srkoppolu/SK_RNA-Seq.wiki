@@ -19,3 +19,9 @@ FastQC analyses the sequence data to provide the following metrics:
 Here are examples of a good and bad sequence data:
 
 ![Good Quality Data](https://usegalaxy.org/u/lisa-scheifele/d/bbd44e69cb8906b59057fd75238362ff/per_base_quality.png) ![Bad Quality Data](https://lh5.googleusercontent.com/_KAKU58ax51Y/TZQtBGsweyI/AAAAAAAAADA/MVEx7AStm_o/s800/per%20base%20sequence%20quality.png)
+
+
+To run fastqc on every sequencing file from terminal/command line:
+```
+fastqc –o qa/raw -t 8 --noextract read_1.fq.gz read_2.fq.gz
+```
