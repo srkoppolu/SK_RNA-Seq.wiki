@@ -11,10 +11,10 @@ Most recent aligners use either _**BWT**_ (Burrows-Wheeler transformation) or _*
 
 _**Note:** Based on the speed of the aligner and the number of reads to align, consider breaking up reads into multiple files for parallel processing across multiple nodes on a HPC cluster._  
 
-## **Reference Genome Alignment:**
+### **Reference Genome Alignment:**
 The main consideration for aligners to map reads to a reference genome is their ability to _**split**_ between distant regions of the reference to account for reads that span across two or more exons. The sequencing libraries are constructed from transcribed RNAs, which are usually free of intronics sequences, and thus when aligning back to reference genomes,we need to consider the possibility of a read to be split across different distant regions of the genome. Some aligners can do _de novo_ spliced alignment while others need intron/exon boundary annotations from the reference genome through a GFF3 or GTF file. 
 
-## **Reference Transcriptome Alignment:**
+### **Reference Transcriptome Alignment:**
 When mapping to a reference transriptome, the intron/exon boundaries are irrelevant. The only consideration is for gapped alignments depending on the type of transcriptome assembled. This is usually achieved through two basic strategies:
 1. assemble a single, longest gene model for each set of splice variants, and
 2. try to reconstruct each variant separately. 
