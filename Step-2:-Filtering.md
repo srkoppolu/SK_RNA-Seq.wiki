@@ -76,7 +76,7 @@ Another method to do quality trimming and adapter clipping for Illumina sequenci
 
 You often don't need leading and traling clipping. Also in general keepBothReads can be useful when working with paired end data, you will keep even redunfant information but this likely makes your pipelines more manageable. Note the additional :2 in front of keepBothReads this is the minimum adapter length in palindrome mode, you can even set this to 1. (Default is a very conservative 8)
 
-To run trimmomatic:
+Run trimmomatic on each sample individually (use in a bash script for efficiency):
 ```
 # Run Trimmomatic
 trimmomatic PE -threads 8 -phred64 sortmerna/sample_1_sortmerna_1.fq sortmerna/sample_1_sortmerna_2.fq sample_1sortmerna_trimmomatic_1.fq sample_1_sortmerna_unpaired_1.fq sample_1_sortmerna_trimmomatic_2.fq sample_1_sortmerna_unpaired_2.fq ILLUMINACLIP:/usr/share/Trimmomatic-0.33/adapters/TruSeq3-PE.fa:3:30:10 SLIDINGWINDOW:5:20 MINLEN:50
