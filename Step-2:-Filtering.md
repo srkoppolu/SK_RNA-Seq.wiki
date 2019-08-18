@@ -1,34 +1,4 @@
-The second step in the pipeline is filtering of sequences based on base quality and the removal of ribosomal sequences.
-
-### Base Filtering:
-After ensuring the quality of sequences using FastQC, it is critical to trim the sequences in the fastq files based on the quality.  
-
-
-[_**Trim Galore**_](https://github.com/FelixKrueger/TrimGalore) is a wrapper around [Cutadapt](https://github.com/marcelm/cutadapt) and [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to consistently apply adapter and quality trimming to fastq files, with extra functionality for RRBS data. For proper functioning, it is important to ensure that these two softwares are available and that the `trim_galore` script is copied to a location available on `PATH`.
-
-For example:
-```
-# Check that cutadapt is installed
-cutadapt --version  
-
-# Check that FastQC is installed
-fastqc -v  
-
-# Install Trim Galore
-curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.6.0.tar.gz -o trim_galore.tar.gz
-tar xvzf trim_galore.tar.gz  
-
-# Run Trim Galore
-~/TrimGalore-0.6.0/trim_galore
-```
-
-For further instructions on _Trim Galore_, please refer the [User Guide](https://github.com/FelixKrueger/TrimGalore/blob/master/Docs/Trim_Galore_User_Guide.md).  
-
-  
-
-***
-
-
+The second step in the pipeline is the removal of ribosomal (rRNA) sequences and filtering of sequences based on base quality.
 
 ### Removal of Ribosomal Sequences:
 
@@ -70,3 +40,44 @@ unmerge-paired-reads.sh sample_1_sortmerna.fq sample_1_sortmerna_1.fq sample_1_s
 ```
 
 The scripts for [merge-paired-reads.sh](https://github.com/biocore/sortmerna/blob/master/scripts/merge-paired-reads.sh) and [unmerge-paired-reads.sh](https://github.com/biocore/sortmerna/blob/master/scripts/unmerge-paired-reads.sh) can be found in the sortmerna repository in GitHub. 
+
+  
+
+***
+
+
+
+### Base Filtering:
+The next step after the removal of rRNA sequences is the quality trimming and adapter clipping.
+
+
+[_**Trim Galore**_](https://github.com/FelixKrueger/TrimGalore) is a wrapper around [Cutadapt](https://github.com/marcelm/cutadapt) and [FastQC](http://www.bioinformatics.babraham.ac.uk/projects/fastqc/) to consistently apply adapter and quality trimming to fastq files, with extra functionality for RRBS data. For proper functioning, it is important to ensure that these two softwares are available and that the `trim_galore` script is copied to a location available on `PATH`.
+
+For example:
+```
+# Check that cutadapt is installed
+cutadapt --version  
+
+# Check that FastQC is installed
+fastqc -v  
+
+# Install Trim Galore
+curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.6.0.tar.gz -o trim_galore.tar.gz
+tar xvzf trim_galore.tar.gz  
+
+# Run Trim Galore
+~/TrimGalore-0.6.0/trim_galore
+```
+
+For further instructions on _Trim Galore_, please refer the [User Guide](https://github.com/FelixKrueger/TrimGalore/blob/master/Docs/Trim_Galore_User_Guide.md).  
+  
+
+Another method to do quality trimming and adapter clipping for Illumina sequencing data is to use [_**trimmomatic**_](http://www.usadellab.org/cms/?page=trimmomatic).  
+
+You often don't need leading and traling clipping. Also in general keepBothReads can be useful when working with paired end data, you will keep even redunfant information but this likely makes your pipelines more manageable. Note the additional :2 in front of keepBothReads this is the minimum adapter length in palindrome mode, you can even set this to 1. (Default is a very conservative 8)
+
+To run trimmomatic:
+```
+# Run Trimmomatic
+trimmomatic PE -threads 8 -phred64 sortmerna/sample_1_sortmerna_1.fq sortmerna/sample_1_sortmerna_2.fq sample_1sortmerna_trimmomatic_1.fq sample_1_sortmerna_unpaired_1.fq sample_1_sortmerna_trimmomatic_2.fq sample_1_sortmerna_unpaired_2.fq ILLUMINACLIP:/usr/share/Trimmomatic-0.33/adapters/TruSeq3-PE.fa:3:30:10 SLIDINGWINDOW:5:20 MINLEN:50
+```
