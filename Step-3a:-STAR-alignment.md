@@ -1,0 +1,42 @@
+**STAR:**  
+
+STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.
+
+First, the genome needs to be indexed:
+```
+# Generating genome indices
+STAR --runMode genomeGenerate --genomeDir indices/genome --genomeFastaFiles genome.fa --runThreadN 16 --sjdbOverhang 99 --sjdbGTFfile genome.gff3 
+```
+where, the basic parameters to be set are:
+* **--runThreadN** NumberOfThreads (_16_)
+* **--runMode** genomeGenerate (_genomeGenerate_)
+* -**-genomeDir** /path/to/genomeDir (_indices/genome_)
+* **--genomeFastaFiles** /path/to/genome/fasta1 /path/to/genome/fasta2 ... (_genome.fa_) 
+* **--sjdbGTFfile** /path/to/annotations.gtf (_genome.gff3_) {ENSEMBL - _gtf_ format; UCSC - _gff3_ format}
+* **--sjdbOverhang** ReadLength-1 (_99_)
+
+_**Note:**_ When creating a draft genome with large number of scaffolds, STAR is known to get resource-greedy. In such cases, the parameters **--genomeChrBinNbits** and **--limitGenomeGenerateRAM** can protect from abuse of memory usage during index creation. For more information, refer to the [STAR documentation](http://labshare.cshl.edu/shares/gingeraslab/www-data/dobin/STAR/STAR.posix/doc/STARmanual.pdf).
+
+After generating the genome index, we need to align our sample reads to the indexed genome with the following command:
+```
+# Aligning sample reads to indexed genome
+STAR --genomeDir indices/genome --readFilesIn sample_1_sortmerna_trimmomatic_1.fq.gz sample_1_sortmerna_trimmomatic_2.fq.gz --runThreadN 16 --sjdbGTFfile genome.gff3 --outSAMtype BAM SortedByCoordinate --outFileNamePrefix results/sample_1_sortmerna_trimmomatic_STAR_  
+```
+After the alignment, the following types of output files would be generated:
+* **Log Files:** 
+    * Log.out
+    * Log.progress.out
+    * Log.final.out 
+* **SAM Files**
+* **Sorted-by-Coordinate BAM Files:** the output would be sorted by coordinate, similar to samtools sort command.
+* **Splice junctions:** contains high confidence collapsed splice junctions in tab-delimited format with the following columns:
+    * column 1: _chromosome_
+    * column 2: _first base of the intron (1-based)_
+    * column 3: _last base of the intron (1-based)_
+    * column 4: _strand (0:undefined; 1:+; 2:-)_
+    * column 5: _intron motif (0:non-canonical; 1:GT/AG; 2:CT/AC; 3:GC/AG; 4:CT/GC; 5:AT/AC; 6:GT/AT)_
+    * column 6: _annotation (0:unannotated; 1:annotated)_
+    * column 7: _number of uniquely mapping reads crossing the junction_
+    * column 8: _number of multimapping reads crossing the junction_
+    * column 9: _maximum spliced alignment overhang_  
+
