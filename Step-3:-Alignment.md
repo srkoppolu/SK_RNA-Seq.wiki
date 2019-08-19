@@ -21,8 +21,15 @@ The main consideration for aligners to map reads to a reference genome is their 
 
 Most popular aligners for genome based alignment are _**[STAR](https://github.com/alexdobin/STAR), [HISAT2](http://ccb.jhu.edu/software/hisat2/index.shtml).**_
 
-**STAR (Spliced Transcripts Alignment to a Reference):**  
+**STAR:**  
 
+STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.
+
+First, the genome needs to be indexed:
+
+```
+STAR --runMode genomeGenerate --genomeDir indices/genome --genomeFastaFiles genome.fa --runThreadN 8 --sjdbOverhang 99 --sjdbGTFfile genome.gff3 
+```
 
 ***
 
