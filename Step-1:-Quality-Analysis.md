@@ -43,7 +43,7 @@ multiqc [options] .
 multiqc [options] path/to/FastQC-ouput_directory
 ```
 
-We usually get the ffollowing statistics as output:
+We usually get the following statistics as output ([example](https://multiqc.info/examples/rna-seq/multiqc_report.html)):
 * Sample Name
 * % Dups
 * % GC
