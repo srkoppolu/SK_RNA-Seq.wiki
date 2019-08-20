@@ -80,3 +80,5 @@ According to its [GitHub](https://github.com/ewels/MultiQC) page, tools currentl
 |   |   |   | [VerifyBAMID](http://multiqc.info/docs/#verifybamid)
 
 
+The following figure shows a summary of the Quality Analysis steps involved in Step-1([source](https://galaxyproject.org/tutorials/ngs/#putting-it-all-together)):
+![steps in step-1](https://galaxyproject.org/tutorials/ngs/movie1.png)
