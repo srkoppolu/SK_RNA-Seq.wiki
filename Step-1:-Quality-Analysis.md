@@ -16,9 +16,8 @@ FastQC analyses the sequence data to provide the following metrics:
 * _**Sequence Duplication Levels:**_ _Tells us how unique the sequences are within the library._
 * _**Overpresented sequences:**_ _Looks at individual sequences which are overrepresented within the library. This is another way of looking at the duplications._
 
-[Here](https://dnacore.missouri.edu/PDF/FastQC_Manual.pdf) is a good FastQC manual.
+[Here](https://dnacore.missouri.edu/PDF/FastQC_Manual.pdf) is a good FastQC manual and [here](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/) are some files describing the outputs of fastqc.
 
-Here are examples of a good and bad sequence data:
 
 To run fastqc on every sequencing file from terminal/command line:
 ```
@@ -79,3 +78,27 @@ According to its [GitHub](https://github.com/ewels/MultiQC) page, tools currentl
 
 The following figure shows a summary of the Quality Analysis steps involved in Step-1([source](https://galaxyproject.org/tutorials/ngs/#putting-it-all-together)):
 ![steps in step-1](https://galaxyproject.org/tutorials/ngs/movie1.png)
+
+**Citation format for MultiQC:**
+
+Please consider citing MultiQC if you use it in your analysis.
+
+**MultiQC: Summarize analysis results for multiple tools and samples in a single report**  
+_Philip Ewels, Måns Magnusson, Sverker Lundin and Max Käller_   
+Bioinformatics (2016)   
+doi: [10.1093/bioinformatics/btw354](http://dx.doi.org/10.1093/bioinformatics/btw354)   
+PMID: [27312411](http://www.ncbi.nlm.nih.gov/pubmed/27312411)  
+
+
+@article{doi:10.1093/bioinformatics/btw354,  
+author = {Ewels, Philip and Magnusson, Måns and Lundin, Sverker and Käller, Max},  
+title = {MultiQC: summarize analysis results for multiple tools and samples in a single report},  
+journal = {Bioinformatics},  
+volume = {32},  
+number = {19},  
+pages = {3047},  
+year = {2016},  
+doi = {10.1093/bioinformatics/btw354},  
+URL = { + http://dx.doi.org/10.1093/bioinformatics/btw354},  
+eprint = {/oup/backfile/Content_public/Journal/bioinformatics/32/19/10.1093_bioinformatics_btw354/3/btw354.pdf}  
+}  
