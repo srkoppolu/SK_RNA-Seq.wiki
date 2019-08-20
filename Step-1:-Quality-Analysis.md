@@ -16,6 +16,8 @@ FastQC analyses the sequence data to provide the following metrics:
 * _**Sequence Duplication Levels:**_ _Tells us how unique the sequences are within the library._
 * _**Overpresented sequences:**_ _Looks at individual sequences which are overrepresented within the library. This is another way of looking at the duplications._
 
+[Here](https://dnacore.missouri.edu/PDF/FastQC_Manual.pdf) is a good FastQC manual.
+
 Here are examples of a good and bad sequence data:
 
 ![Good Quality Data](https://usegalaxy.org/u/lisa-scheifele/d/bbd44e69cb8906b59057fd75238362ff/per_base_quality.png) ![Bad Quality Data](https://lh5.googleusercontent.com/_KAKU58ax51Y/TZQtBGsweyI/AAAAAAAAADA/MVEx7AStm_o/s800/per%20base%20sequence%20quality.png)
