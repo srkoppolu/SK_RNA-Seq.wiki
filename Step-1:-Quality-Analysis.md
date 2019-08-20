@@ -27,3 +27,23 @@ To run fastqc on every sequencing file from terminal/command line:
 ```
 fastqc -t 8 –o qc/raw/ *.fq.gz
 ```
+
+***
+
+**[MultiQC](https://multiqc.info/)** is a relatively new tool that aggregates the output of FastQC into one report (html/pdf). It is a command line tool available with any python module. [Here](https://multiqc.info/docs/) are further details on using MultiQC.
+
+Generally, run the following command:
+```
+# If in the directory containing the FastQC output files
+multiqc [options] .
+
+# If not,
+multiqc [options] path/to/FastQC-ouput_directory
+```
+
+We usually get the ffollowing statistics as output:
+* Sample Name
+* % Dups
+* % GC
+* Length
+* M Seqs (millions of sequences)
