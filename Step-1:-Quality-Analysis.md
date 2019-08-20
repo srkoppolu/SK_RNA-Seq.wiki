@@ -30,7 +30,9 @@ fastqc -t 8 –o qc/raw/ *.fq.gz
 
 ***
 
-**[MultiQC](https://multiqc.info/)** is a relatively new tool that aggregates the output of FastQC into one report (html/pdf). It is a command line tool available with any python module. [Here](https://multiqc.info/docs/) are further details on using MultiQC.
+**[MultiQC](https://multiqc.info/)** is a relatively new tool to create a single report with interactive plots for multiple bioinformatic analyses across many samples. It is a python command line tool available through [Python Package Index](https://pypi.python.org/pypi/multiqc/) or through conda using [Bioconda](http://bioconda.github.io/). 
+
+_**Note:**_ The major advantage of using MultiQC is that its reports can describe multiple analyses steps and large number of samples within a single plot, and multiple analysis tools making it ideal for routine fast quality control.
 
 Generally, run the following command:
 ```
@@ -47,3 +49,34 @@ We usually get the ffollowing statistics as output:
 * % GC
 * Length
 * M Seqs (millions of sequences)
+
+According to its [GitHub](https://github.com/ewels/MultiQC) page, tools currently supported by MultiQC include (complete list and instructions found [here](https://multiqc.info/docs/)):
+
+**Read QC & pre-processing** | **Aligners / quantifiers** | **Post-alignment processing** | **Post-alignment QC**
+-----------------------------|----------------------------|-------------------------------|----------------------
+[Adapter Removal](http://multiqc.info/docs/#adapter-removal) | [BBMap](http://multiqc.info/docs/#bbmap) | [Bamtools](http://multiqc.info/docs/#bamtools) | [biobambam2](http://multiqc.info/docs/#biobambam2)
+[AfterQC](http://multiqc.info/docs/#afterqc) | [BISCUIT](http://multiqc.info/docs/#biscuit) | [Bcftools](http://multiqc.info/docs/#bcftools) | [BUSCO](http://multiqc.info/docs/#busco)
+[Bcl2fastq](http://multiqc.info/docs/#bcl2fastq) | [Bismark](http://multiqc.info/docs/#bismark) | [GATK](http://multiqc.info/docs/#gatk) | [Conpair](http://multiqc.info/docs/#conpair)
+[BBTools](http://multiqc.info/docs/#bbmap) | [Bowtie](http://multiqc.info/docs/#bowtie-1) | [HOMER](http://multiqc.info/docs/#homer) | [DamageProfiler](http://multiqc.info/docs/#damageprofiler)
+[BioBloom Tools](http://multiqc.info/docs/#biobloom-tools) | [Bowtie 2](http://multiqc.info/docs/#bowtie-2) | [HTSeq](http://multiqc.info/docs/#htseq) | [DeDup](http://multiqc.info/docs/#dedup)
+[ClipAndMerge](http://multiqc.info/docs/#clipandmerge) | [HiCUP](http://multiqc.info/docs/#hicup) | [MACS2](http://multiqc.info/docs/#macs2) | [deepTools](http://multiqc.info/docs/#deeptools)
+[Cluster Flow](http://multiqc.info/docs/#cluster-flow) | [HiC-Pro](http://multiqc.info/docs/#hic-pro) | [Picard](http://multiqc.info/docs/#picard) | [Disambiguate](http://multiqc.info/docs/#disambiguate)
+[Cutadapt](http://multiqc.info/docs/#cutadapt) | [HISAT2](http://multiqc.info/docs/#hisat2) | [Prokka](http://multiqc.info/docs/#prokka) | [goleft](http://multiqc.info/docs/#goleft-indexcov)
+[leeHom](http://multiqc.info/docs/#leehom) | [Kallisto](http://multiqc.info/docs/#kallisto) | [RSEM](http://multiqc.info/docs/#rsem) | [HiCExplorer](http://multiqc.info/docs/#hicexplorer)
+[InterOp](http://multiqc.info/docs/#interop) | [Long Ranger](http://multiqc.info/docs/#longranger) | [Samblaster](http://multiqc.info/docs/#samblaster) | [methylQA](http://multiqc.info/docs/#methylqa)
+[FastQC](http://multiqc.info/docs/#fastqc) | [Salmon](http://multiqc.info/docs/#salmon) | [Samtools](http://multiqc.info/docs/#samtools) | [miRTrace](http://multiqc.info/docs/#mirtrace)
+[FastQ Screen](http://multiqc.info/docs/#fastq-screen) | [Slamdunk](http://multiqc.info/docs/#slamdunk) | [SnpEff](http://multiqc.info/docs/#snpeff) | [mosdepth](http://multiqc.info/docs/#mosdepth)
+[Fastp](http://multiqc.info/docs/#fastp) | [STAR](http://multiqc.info/docs/#star) | [Subread featureCounts](http://multiqc.info/docs/#featurecounts) | [Peddy](http://multiqc.info/docs/#peddy)
+[FLASh](http://multiqc.info/docs/#flash) | [Tophat](http://multiqc.info/docs/#tophat) | [Stacks](http://multiqc.info/docs/#stacks) | [phantompeakqualtools](http://multiqc.info/docs/#phantompeakqualtools)
+[Flexbar](http://multiqc.info/docs/#flexbar) |  | [THetA2](http://multiqc.info/docs/#theta2) | [Preseq](http://multiqc.info/docs/#preseq)
+[Jellyfish](http://multiqc.info/docs/#jellyfish) |  |  | [QoRTs](http://multiqc.info/docs/#qorts)
+[KAT](http://multiqc.info/docs/#kat) |  |  | [Qualimap](http://multiqc.info/docs/#qualimap)
+[MinIONQC](http://multiqc.info/docs/#minionqc) |  |  | [QUAST](http://multiqc.info/docs/#quast)
+[Skewer](http://multiqc.info/docs/#skewer) |  |  | [RNA-SeQC](http://multiqc.info/docs/#rna-seqc)
+[SortMeRNA](http://multiqc.info/docs/#sortmerna) |  |  | [RSeQC](http://multiqc.info/docs/#rseqc)
+|   |   |   | [Sargasso](http://multiqc.info/docs/#sargasso)
+|   |   |   | [Supernova](http://multiqc.info/docs/#supernova)
+|   |   |   | [VCFTools](http://multiqc.info/docs/#vcftools)
+|   |   |   | [VerifyBAMID](http://multiqc.info/docs/#verifybamid)
+
+
