@@ -4,6 +4,7 @@ The main consideration for aligners to map reads to a reference genome is their 
 
 Most popular aligners for genome based alignment are _**[STAR](https://github.com/alexdobin/STAR), [HISAT2](http://ccb.jhu.edu/software/hisat2/index.shtml).**_
 
+***
 
 ### [STAR](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#STAR)  
 
@@ -47,8 +48,40 @@ After the alignment, the following types of output files would be generated:
     * column 8: _number of multimapping reads crossing the junction_
     * column 9: _maximum spliced alignment overhang_  
 
-
+***
 
 ### [HISAT2](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#HISAT2)
 
 HISAT2 (Hierarchical Indexing for Spliced Alignment of Transcripts) is a fast and sensitive alignment program for mapping NGS reads (whole-genome, transcriptome, and exome sequencing data) against the general human population or against a single reference genome. It is developed based on [HISAT](http://ccb.jhu.edu/software/hisat) and [Bowtie2](http://bowtie-bio.sf.net/bowtie2) implementations, and gives ouput alignments in [SAM](http://samtools.sourceforge.net/SAM1.pdf) format. It can be run on the command line under [Linux](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-Linux_x86_64.zip), [Mac OS X](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-OSX_x86_64.zip) and [Windows](http://www.di.fc.ul.pt/~afalcao/hisat2_windows.html). For proper installation instructions, please refer to the [manual](https://ccb.jhu.edu/software/hisat2/manual.shtml#building-from-source).
+
+**[HISAT2 indices:](https://ccb.jhu.edu/software/hisat2/indexes.txt)**
+
+Most of the HISAT2 indices are downloadable through their [website](https://ccb.jhu.edu/software/hisat2/manual.shtml#obtaining-hisat2). Each of these indexes comes with a shell script (e.g. make_grch38.sh) that provides instructions (or shell commands) for downloading a reference sequence, gene annotations, and SNPs, and building a HISAT2 index, which can be used to build the same downloadable HISAT2 index.
+
+HISAT2 indexes named genome_tran or genome_snp_tran use Ensembl gene annotations, which include many more transcripts than RefSeq annotations, due to the inclusion of annotations as predicted by software.
+
+_**Note:** The HISAT2 indexes for the human genome include only primary assembly.  If you choose to include alternative sequences introduced in GRCh38 and build your own HISAT2 indexes, then please be aware that those alternative sequences are nearly identical to the primary assembly in GRCh38 and as a result some reads may map to many more locations compared to when using the primary assembly only.  HISAT2 often skips those multi-mapped reads if the number of potential locations is more than the value specified by the -k option.  You may want to use a higher value for the -k option to resolve the issue._
+
+**Alignment:**
+
+The alignment can be achieved using the following code on the command line:
+```
+# Aligning sample reads to indexed genome using HISAT2
+hisat2 -p 11 --dta -x ~/indices/genome -1 ~/samples/sample_1_sortmerna_trimmomatic_1.fq.gz -2 ~/samples/sample_1_sortmerna_trimmomatic_2.fq.gz -S sample_1_sortmerna_trimmomatic_HISAT2.sam 
+```
+
+In case of multiple samples, use the hisat2align.sh script to run the alignment for all samples, using the following code:
+```
+#!/usr/bin/bash
+
+# bash script to align multiple sample files to the hisat2 indexed genome.
+
+HISAT2SAMPLES = "sample_1 sample_2 sample_3 ... sample_N"
+
+for SAMPLE in $HISAT2SAMPLES; do
+
+     hisat2 -p 11 --dta -x ~/indices/genome -1 ~/samples/${SAMPLE}_sortmerna_trimmomatic_1.fq.gz -2 ~/samples/${SAMPLE}_sortmerna_trimmomatic_2.fq.gz -S ${SAMPLE}_sortmerna_trimmomatic_HISAT2.sam 
+
+done
+
+```
