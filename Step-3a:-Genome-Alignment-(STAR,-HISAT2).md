@@ -8,7 +8,9 @@ Most popular aligners for genome based alignment are _**[STAR](https://github.co
 
 ### [STAR](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#STAR)  
 
-STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.
+STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.  
+.  
+
 
 **Indexing:**
 
@@ -25,7 +27,9 @@ where, the basic parameters to be set are:
 * **--sjdbGTFfile** /path/to/annotations.gtf (_genome.gff3_) {ENSEMBL - _gtf_ format; UCSC - _gff3_ format}
 * **--sjdbOverhang** ReadLength-1 (_99_)
 
-_**Note:**_ When creating a draft genome with large number of scaffolds, STAR is known to get resource-greedy. In such cases, the parameters **--genomeChrBinNbits** and **--limitGenomeGenerateRAM** can protect from abuse of memory usage during index creation. For more information, refer to the [STAR documentation](http://labshare.cshl.edu/shares/gingeraslab/www-data/dobin/STAR/STAR.posix/doc/STARmanual.pdf).
+_**Note:**_ When creating a draft genome with large number of scaffolds, STAR is known to get resource-greedy. In such cases, the parameters **--genomeChrBinNbits** and **--limitGenomeGenerateRAM** can protect from abuse of memory usage during index creation. For more information, refer to the [STAR documentation](http://labshare.cshl.edu/shares/gingeraslab/www-data/dobin/STAR/STAR.posix/doc/STARmanual.pdf).    
+  
+.  
 
 **Alignment:**
 
@@ -56,7 +60,9 @@ After the alignment, the following types of output files would be generated:
 
 ### [HISAT2](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#HISAT2)
 
-HISAT2 (Hierarchical Indexing for Spliced Alignment of Transcripts) is a fast and sensitive alignment program for mapping NGS reads (whole-genome, transcriptome, and exome sequencing data) against the general human population or against a single reference genome. It is developed based on [HISAT](http://ccb.jhu.edu/software/hisat) and [Bowtie2](http://bowtie-bio.sf.net/bowtie2) implementations, and gives ouput alignments in [SAM](http://samtools.sourceforge.net/SAM1.pdf) format. It can be run on the command line under [Linux](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-Linux_x86_64.zip), [Mac OS X](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-OSX_x86_64.zip) and [Windows](http://www.di.fc.ul.pt/~afalcao/hisat2_windows.html). For proper installation instructions, please refer to the [manual](https://ccb.jhu.edu/software/hisat2/manual.shtml#building-from-source).
+HISAT2 (Hierarchical Indexing for Spliced Alignment of Transcripts) is a fast and sensitive alignment program for mapping NGS reads (whole-genome, transcriptome, and exome sequencing data) against the general human population or against a single reference genome. It is developed based on [HISAT](http://ccb.jhu.edu/software/hisat) and [Bowtie2](http://bowtie-bio.sf.net/bowtie2) implementations, and gives ouput alignments in [SAM](http://samtools.sourceforge.net/SAM1.pdf) format. It can be run on the command line under [Linux](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-Linux_x86_64.zip), [Mac OS X](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-OSX_x86_64.zip) and [Windows](http://www.di.fc.ul.pt/~afalcao/hisat2_windows.html). For proper installation instructions, please refer to the [manual](https://ccb.jhu.edu/software/hisat2/manual.shtml#building-from-source).  
+.  
+
 
 **[HISAT2 indices:](https://ccb.jhu.edu/software/hisat2/indexes.txt)**
 
@@ -64,7 +70,9 @@ Most of the HISAT2 indices are downloadable through their [website](https://ccb.
 
 HISAT2 indexes named genome_tran or genome_snp_tran use Ensembl gene annotations, which include many more transcripts than RefSeq annotations, due to the inclusion of annotations as predicted by software.
 
-_**Note:** The HISAT2 indexes for the human genome include only primary assembly.  If you choose to include alternative sequences introduced in GRCh38 and build your own HISAT2 indexes, then please be aware that those alternative sequences are nearly identical to the primary assembly in GRCh38 and as a result some reads may map to many more locations compared to when using the primary assembly only.  HISAT2 often skips those multi-mapped reads if the number of potential locations is more than the value specified by the -k option.  You may want to use a higher value for the -k option to resolve the issue._
+_**Note:** The HISAT2 indexes for the human genome include only primary assembly.  If you choose to include alternative sequences introduced in GRCh38 and build your own HISAT2 indexes, then please be aware that those alternative sequences are nearly identical to the primary assembly in GRCh38 and as a result some reads may map to many more locations compared to when using the primary assembly only.  HISAT2 often skips those multi-mapped reads if the number of potential locations is more than the value specified by the -k option.  You may want to use a higher value for the -k option to resolve the issue._  
+.  
+
 
 **Alignment:**
 
