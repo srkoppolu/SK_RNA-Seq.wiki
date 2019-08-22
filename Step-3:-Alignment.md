@@ -35,6 +35,17 @@ STAR --genomeDir indices/genome --readFilesIn sample_1_sortmerna_trimmomatic_1.f
 ```
 
 
+**HISAT2:**  
+
+HISAT2 (Hierarchical Indexing for Spliced Alignment of Transcripts) is a fast and sensitive alignment program for mapping NGS reads (whole-genome, transcriptome, and exome sequencing data) against the general human population or against a single reference genome. The HISAT2 index files can be downloaded from [here](https://ccb.jhu.edu/software/hisat2/manual.shtml#obtaining-hisat2).
+
+The alignment can be achieved using the following code on the command line:
+```
+# Aligning sample reads to indexed genome using HISAT2
+hisat2 -p 11 --dta -x ~/indices/genome -1 ~/samples/sample_1_sortmerna_trimmomatic_1.fq.gz -2 ~/samples/sample_1_sortmerna_trimmomatic_2.fq.gz -S sample_1_sortmerna_trimmomatic_HISAT2.sam 
+```
+In case of multiple samples, use the hisat2align.sh script to run the alignment for all samples.
+
 ***
 
 ### **Reference Transcriptome Alignment:**
