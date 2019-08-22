@@ -84,4 +84,4 @@ To align paired-end reads included with Bowtie 2, stay in the same directory and
 bowtie2 -x transcripts -1 sample_1_sortmerna_trimmomatic_1.fq.gz -2 sample_1_sortmerna_trimmomatic_2.fq.gz -S sample_1_sortmerna_trimmomatic_BWAmem_sam
 ```
 .
-
+For more information, click [here](https://github.com/alvaralmstedt/Tutorials/wiki/Bowtie2-mapping)
