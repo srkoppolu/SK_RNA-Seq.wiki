@@ -47,7 +47,7 @@ more sortmerna/sample_1_rRNA.log
 
 The scripts for [merge-paired-reads.sh](https://github.com/biocore/sortmerna/blob/master/scripts/merge-paired-reads.sh) and [unmerge-paired-reads.sh](https://github.com/biocore/sortmerna/blob/master/scripts/unmerge-paired-reads.sh) can be found in the sortmerna repository in GitHub. 
 
-  
+To run sortmeRNA for multiple samples, please edit and run the [sortmeRNAfilter.sh](https://github.com/srkoppolu/SK_RNA-Seq/blob/master/sortmeRNAfilter.sh) script.
 
 ***
 
@@ -91,3 +91,5 @@ Run trimmomatic on each sample individually (use in a bash script for efficiency
 trimmomatic PE -threads 8 -phred64 sortmerna/sample_1_sortmerna_1.fq sortmerna/sample_1_sortmerna_2.fq sample_1_sortmerna_trimmomatic_1.fq sample_1_sortmerna_unpaired_1.fq sample_1_sortmerna_trimmomatic_2.fq sample_1_sortmerna_unpaired_2.fq ILLUMINACLIP:/usr/share/Trimmomatic-0.33/adapters/TruSeq3-PE.fa:3:30:10 SLIDINGWINDOW:5:20 MINLEN:50
 
 ```
+
+To run trimmomatic for multiple samples, please edit and run the [trimmomaticfilter.sh](https://github.com/srkoppolu/SK_RNA-Seq/blob/master/trimmomaticfilter.sh) script.
