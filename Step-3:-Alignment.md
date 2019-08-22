@@ -14,14 +14,13 @@ These alignment tools generally require two steps:
 _**Note:** Based on the speed of the aligner and the number of reads to align, consider breaking up reads into multiple files for parallel processing across multiple nodes on a HPC cluster._  
 
 
-***
 
-### **Reference Genome Alignment:**
+## **Reference Genome Alignment:**
 The main consideration for aligners to map reads to a reference genome is their ability to _**split**_ between distant regions of the reference to account for reads that span across two or more exons. The sequencing libraries are constructed from transcribed RNAs, which are usually free of intronics sequences, and thus when aligning back to reference genomes,we need to consider the possibility of a read to be split across different distant regions of the genome. Some aligners can do _de novo_ spliced alignment while others need intron/exon boundary annotations from the reference genome through a GFF3 or GTF file. 
 
 Most popular aligners for genome based alignment are _**[STAR](https://github.com/alexdobin/STAR), [HISAT2](http://ccb.jhu.edu/software/hisat2/index.shtml).**_
 
-**[STAR:](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#STAR**  
+### [STAR](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#STAR)
 
 STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.
 
@@ -35,7 +34,7 @@ STAR --genomeDir indices/genome --readFilesIn sample_1_sortmerna_trimmomatic_1.f
 ```
 
 
-**HISAT2:**  
+### [HISAT2](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#HISAT2) 
 
 HISAT2 (Hierarchical Indexing for Spliced Alignment of Transcripts) is a fast and sensitive alignment program for mapping NGS reads (whole-genome, transcriptome, and exome sequencing data) against the general human population or against a single reference genome. The HISAT2 index files can be downloaded from [here](https://ccb.jhu.edu/software/hisat2/manual.shtml#obtaining-hisat2).
 
@@ -46,9 +45,9 @@ hisat2 -p 11 --dta -x ~/indices/genome -1 ~/samples/sample_1_sortmerna_trimmomat
 ```
 In case of multiple samples, use the hisat2align.sh script to run the alignment for all samples.
 
-***
 
-### **Reference Transcriptome Alignment:**
+
+## **Reference Transcriptome Alignment:**
 When mapping to a reference transriptome, the intron/exon boundaries are irrelevant. The only consideration is for gapped alignments depending on the type of transcriptome assembled. This is usually achieved through two basic strategies:
 1. assemble a single, longest gene model for each set of splice variants, and
 2. try to reconstruct each variant separately. 
