@@ -82,7 +82,7 @@ The alignment can be achieved using the following code on the command line:
 hisat2 -p 11 --dta -x ~/indices/genome -1 ~/samples/sample_1_sortmerna_trimmomatic_1.fq.gz -2 ~/samples/sample_1_sortmerna_trimmomatic_2.fq.gz -S sample_1_sortmerna_trimmomatic_HISAT2.sam 
 ```
 
-In case of multiple samples, use the hisat2align.sh script to run the alignment for all samples, using the following code:
+In case of multiple samples, use the [hisat2align.sh](https://github.com/srkoppolu/SK_RNA-Seq/blob/master/hisat2align.sh) script to run the alignment for all samples, using the following code:
 ```
 #!/usr/bin/bash
 
