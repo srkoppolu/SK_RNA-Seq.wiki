@@ -1,11 +1,11 @@
 
-### **Reference Genome Alignment:**
+## **Reference Genome Alignment:**
 The main consideration for aligners to map reads to a reference genome is their ability to _**split**_ between distant regions of the reference to account for reads that span across two or more exons. The sequencing libraries are constructed from transcribed RNAs, which are usually free of intronics sequences, and thus when aligning back to reference genomes,we need to consider the possibility of a read to be split across different distant regions of the genome. Some aligners can do _de novo_ spliced alignment while others need intron/exon boundary annotations from the reference genome through a GFF3 or GTF file. 
 
 Most popular aligners for genome based alignment are _**[STAR](https://github.com/alexdobin/STAR), [HISAT2](http://ccb.jhu.edu/software/hisat2/index.shtml).**_
 
 
-**STAR:**  
+### [STAR](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#STAR)  
 
 STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.
 
@@ -47,3 +47,8 @@ After the alignment, the following types of output files would be generated:
     * column 8: _number of multimapping reads crossing the junction_
     * column 9: _maximum spliced alignment overhang_  
 
+
+
+### [HISAT2](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3a:-Genome-Alignment-(STAR,-HISAT2)#HISAT2)
+
+HISAT2 (Hierarchical Indexing for Spliced Alignment of Transcripts) is a fast and sensitive alignment program for mapping NGS reads (whole-genome, transcriptome, and exome sequencing data) against the general human population or against a single reference genome. It is developed based on [HISAT](http://ccb.jhu.edu/software/hisat) and [Bowtie2](http://bowtie-bio.sf.net/bowtie2) implementations, and gives ouput alignments in [SAM](http://samtools.sourceforge.net/SAM1.pdf) format. It can be run on the command line under [Linux](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-Linux_x86_64.zip), [Mac OS X](http://ccb.jhu.edu/software/hisat2/dl/hisat2-2.1.0-OSX_x86_64.zip) and [Windows](http://www.di.fc.ul.pt/~afalcao/hisat2_windows.html). For proper installation instructions, please refer to the [manual](https://ccb.jhu.edu/software/hisat2/manual.shtml#building-from-source).
