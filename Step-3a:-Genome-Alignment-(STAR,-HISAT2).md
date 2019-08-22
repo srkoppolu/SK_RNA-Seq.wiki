@@ -10,6 +10,8 @@ Most popular aligners for genome based alignment are _**[STAR](https://github.co
 
 STAR (Spliced Transcripts Alignment to a Reference) is a fast RNA-Seq read mapper, with support for splice-junction and fusion read detection. It aligns reads by finding the maximum mappable prefix (MMP) hits between reads (or read pairs) and the genome. Different parts of a read can be mapped to different genomic positions, corresponding to splicing or RNA-fusions.
 
+**Indexing:**
+
 First, the genome needs to be indexed:
 ```
 # Generating genome indices
@@ -24,6 +26,8 @@ where, the basic parameters to be set are:
 * **--sjdbOverhang** ReadLength-1 (_99_)
 
 _**Note:**_ When creating a draft genome with large number of scaffolds, STAR is known to get resource-greedy. In such cases, the parameters **--genomeChrBinNbits** and **--limitGenomeGenerateRAM** can protect from abuse of memory usage during index creation. For more information, refer to the [STAR documentation](http://labshare.cshl.edu/shares/gingeraslab/www-data/dobin/STAR/STAR.posix/doc/STARmanual.pdf).
+
+**Alignment:**
 
 After generating the genome index, we need to align our sample reads to the indexed genome with the following command:
 ```
@@ -75,13 +79,8 @@ In case of multiple samples, use the hisat2align.sh script to run the alignment 
 #!/usr/bin/bash
 
 # bash script to align multiple sample files to the hisat2 indexed genome.
-
 HISAT2SAMPLES = "sample_1 sample_2 sample_3 ... sample_N"
-
 for SAMPLE in $HISAT2SAMPLES; do
-
      hisat2 -p 11 --dta -x ~/indices/genome -1 ~/samples/${SAMPLE}_sortmerna_trimmomatic_1.fq.gz -2 ~/samples/${SAMPLE}_sortmerna_trimmomatic_2.fq.gz -S ${SAMPLE}_sortmerna_trimmomatic_HISAT2.sam 
-
 done
-
 ```
