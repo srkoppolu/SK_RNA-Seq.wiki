@@ -26,6 +26,10 @@ sortmerna --version
 # view help
 sortmerna -h
 
+```
+
+To run SortMeRNA in `bash`:
+```
 # Incase of multiple fastq files for the paired end reads, unzip and merge the files into a single fq file for each individual sample.
 gunzip *.gz
 merge-paired-reads.sh forward-reads.fq reverse-reads.fq merged-reads.fq
@@ -84,6 +88,6 @@ You often don't need leading and traling clipping. Also in general keepBothReads
 Run trimmomatic on each sample individually (use in a bash script for efficiency):
 ```
 # Run Trimmomatic
-trimmomatic PE -threads 8 -phred64 sortmerna/sample_1_sortmerna_1.fq sortmerna/sample_1_sortmerna_2.fq sample_1sortmerna_trimmomatic_1.fq sample_1_sortmerna_unpaired_1.fq sample_1_sortmerna_trimmomatic_2.fq sample_1_sortmerna_unpaired_2.fq ILLUMINACLIP:/usr/share/Trimmomatic-0.33/adapters/TruSeq3-PE.fa:3:30:10 SLIDINGWINDOW:5:20 MINLEN:50
+trimmomatic PE -threads 8 -phred64 sortmerna/sample_1_sortmerna_1.fq sortmerna/sample_1_sortmerna_2.fq sample_1_sortmerna_trimmomatic_1.fq sample_1_sortmerna_unpaired_1.fq sample_1_sortmerna_trimmomatic_2.fq sample_1_sortmerna_unpaired_2.fq ILLUMINACLIP:/usr/share/Trimmomatic-0.33/adapters/TruSeq3-PE.fa:3:30:10 SLIDINGWINDOW:5:20 MINLEN:50
 
 ```
