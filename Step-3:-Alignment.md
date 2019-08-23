@@ -54,6 +54,40 @@ When mapping to a reference transriptome, the intron/exon boundaries are irrelev
 
 The first case needs intron/eon boundary information to account for splicing, while the second does not need that. However, it is much more difficult to assemble all variants accurately, and so might be practical to assemble a single, longest gene model. 
 
+
+### [BWA](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3b:-Transcriptome-Alignment-(BWA,-Bowtie2)#bwa)
+
+**[BWA](http://bio-bwa.sourceforge.net/bwa.shtml)** is a software package for mapping low-divergent sequences against a large reference genome, such as the human genome. It consists of three algorithms: BWA-backtrack, BWA-SW and BWA-MEM. BWA-MEM and BWA-SW share similar features such as long-read support and split alignment, but BWA-MEM, which is the latest, is generally recommended for high-quality queries as it is faster and more accurate.  BWA-MEM also has better performance than BWA-backtrack for 70-100bp Illumina reads. [[source](http://bio-bwa.sourceforge.net/)]
+
+Depending on read length, BWA has different modes optimized for different sequence lengths:
+- BWA-backtrack: designed for Illumina sequence reads up to 100bp (3-step)
+- BWA-SW: designed for longer sequences ranging from 70bp to 1Mbp, long-read support and split alignment
+- BWA-MEM: shares similar features to BWA-SW, but faster and more accurate.
+
+The alignment can be performed using the following code:
+```
+# Generating the index files
+bwa index -a bwtsw indices/transcripts.fa
+
+# Align using the bash
+bwa mem indices/transcripts.fa -t 16 sample_1_sortmerna_trimmomatic_1.fq.gz sample_1_sortmerna_trimmomatic_2.fq.gz | gzip -3 > sample_1_sortmerna_trimmomatic_BWAmem_sam.gz
+```
+
+### [BowTie2](https://github.com/srkoppolu/SK_RNA-Seq/wiki/Step-3b:-Transcriptome-Alignment-(BWA,-Bowtie2)#bowtie2)
+
+
+**[Bowtie 2](http://bowtie-bio.sourceforge.net/bowtie2/index.shtml)** is an ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences. It is particularly good at aligning reads of about 50 up to 100s or 1,000s of characters, and particularly good at aligning to relatively long (e.g. mammalian) genomes. Bowtie 2 indexes the genome with an FM Index to keep its memory footprint small: for the human genome, its memory footprint is typically around 3.2 GB. Bowtie 2 supports gapped, local, and paired-end alignment modes.
+
+The alignment can be performed using the following code:
+```
+# Generating the index files
+bowtie2-build indices/transcripts.fa transcripts
+
+# Align using the bash
+bowtie2 -x transcripts -1 sample_1_sortmerna_trimmomatic_1.fq.gz -2 sample_1_sortmerna_trimmomatic_2.fq.gz -S sample_1_sortmerna_trimmomatic_BWAmem_sam
+
+```
+
 ***
 
 The outputs of these aligners are usually [SAM](http://samtools.sourceforge.net/SAM1.pdf) or BAM (compressed, binary equivalents of SAM) files which contain the summarized information of the short read alignments necessary for the downstream analyses such as annotation, transcript abundance comparisons and polymorphism detection. [SAMtools](http://samtools.sourceforge.net/) and its companion package [Picard](http://picard.sourceforge.net/) provide a convenient platform for manipulating SAM and BAM files, which contain one row for each alignment with the information regarding the alignment is represented in various columns, such as _read name, position of alignment, quality score, etc._
