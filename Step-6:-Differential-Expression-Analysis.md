@@ -1,0 +1,8 @@
+Once the raw counts per genomic/transcriptomic features are computed, the next likely step is to do a differential expression analysis which fits the raw counts to the negative binomial (NB) model and performs rigorous statistical testing to identify the differentially expressed features. Essentially, we want to determine whether the mean expression levels of each gene among the different sample groups are significantly different. The following figure illustrates this well [[source]( https://hbctraining.github.io/DGE_workshop/lessons/04_DGE_DESeq2_analysis.html)]:
+
+<img src="https://hbctraining.github.io/DGE_workshop/img/de_theory.png" width = 555 height = 296>  
+  
+***
+
+Different methods have been used for differential expression analysis such as _**[edgeR](https://bioconductor.org/packages/release/bioc/html/edgeR.html)**_ and _**[DESeq](http://bioconductor.org/packages/release/bioc/html/DESeq.html)**_ that are based on NB distributions or _**[baySeq](http://bioconductor.org/packages/release/bioc/html/baySeq.html)**_ and _**[EBSeq](http://bioconductor.org/packages/release/bioc/html/EBSeq.html)**_ which are Bayesian approaches based on a negative binomial model. It is important to consider the experimental design when choosing an analysis methods. While some of the differential expression tools can only perform pair-wise comparisons, others such as _**edgeR**_, _**limma-voom**_, _**DESeq**_ and _**maSigPro**_ can perform multiple comparisons [[source](https://www.ebi.ac.uk/training/online/course/functional-genomics-ii-common-technologies-and-data-analysis-methods/differential-gene)].  
+  
